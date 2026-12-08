@@ -128,6 +128,96 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 'apps-odoo-store',
+    title: 'Apps Comerciales para Odoo 19',
+    description:
+      'Módulos propios publicados en Odoo Apps Store: planilla peruana, SIRE, importación de comprobantes XML, detracciones y conector con Shopify, entre otros.',
+    longDescription:
+      'Línea de productos propios para Odoo 19 Community, pensados para instalarse en cualquier empresa sin desarrollo a medida y publicados en Odoo Apps Store. Cubren la planilla de remuneraciones peruana con sus puentes de asistencia y contabilidad, la comparación de los registros del SIRE con la contabilidad, la carga de comprobantes de proveedores desde XML y PDF, el control de detracciones y la integración de pedidos, productos y stock con Shopify. Planilla, SIRE, importación de XML y Shopify cuentan con pruebas automatizadas y actualizaciones con migración de datos entre versiones.',
+    features: [
+      'Productos publicados en Odoo Apps Store, con versionado y migraciones entre versiones.',
+      'Planilla peruana con boletas, CTS, liquidaciones, turnos nocturnos y asientos contables.',
+      'Comparación de la propuesta SIRE de ventas y compras contra la contabilidad, con diferencias y brechas.',
+      'Importación por lotes de comprobantes XML y PDF con detección de duplicados.',
+      'Sincronización de pedidos, productos y stock entre Shopify y Odoo.'
+    ],
+    image: manifest['apps-odoo-store']?.[0] ?? '',
+    images: manifest['apps-odoo-store'] || [],
+    techs: ['Python', 'Odoo 19', 'PostgreSQL', 'XML', 'Docker', 'Shopify API'],
+    category: ['erp', 'backend'],
+    status: 'Completado',
+    featured: true,
+    modules: [
+      {
+        area: 'Planilla y asistencia',
+        modules: [
+          { name: 'Planilla Perú', description: 'Periodos, boletas, beneficios sociales y archivos de exportación.', image: '/screenshots/apps-odoo-store/7.png' },
+          { name: 'Planilla - Asistencia', description: 'Convierte las marcaciones en días, horas extra y tardanzas de la planilla.', image: '/screenshots/apps-odoo-store/modulos/planilla-asistencia.png' },
+          { name: 'Planilla - Contabilidad', description: 'Asientos cuadrados por periodo, con cuentas configurables por concepto.', image: '/screenshots/apps-odoo-store/modulos/planilla-contabilidad.png' },
+          { name: 'Importación de marcaciones de reloj', description: 'Carga archivos de relojes biométricos y empareja entradas y salidas.', image: '/screenshots/apps-odoo-store/modulos/reloj.png' },
+        ],
+      },
+      {
+        area: 'Tributación y compras',
+        modules: [
+          { name: 'SIRE', description: 'Descarga la propuesta de ventas y compras y la compara con Odoo.', image: '/screenshots/apps-odoo-store/2.png' },
+          { name: 'Importación de comprobantes XML y PDF', description: 'Crea las facturas de proveedor a partir de sus archivos.', image: '/screenshots/apps-odoo-store/3.png' },
+          { name: 'Detracciones', description: 'Control de detracciones en compras y ventas, con depósitos masivos.', image: '/screenshots/apps-odoo-store/5.png' },
+          { name: 'Tipo de cambio automático', description: 'Actualiza el tipo de cambio diario desde un proveedor configurable.', image: '/screenshots/apps-odoo-store/modulos/tipo-cambio.png' },
+        ],
+      },
+      {
+        area: 'Ventas y manufactura',
+        modules: [
+          { name: 'Conector Shopify', description: 'Pedidos, productos y stock sincronizados con la tienda en línea.', image: '/screenshots/apps-odoo-store/4.png' },
+          { name: 'Costo y margen de listas de materiales', description: 'Calcula costo, margen y precio sugerido de cada producto fabricado.', image: '/screenshots/apps-odoo-store/6.png' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'inspeccion-flota',
+    title: 'Inspección de Flota (Odoo + Android)',
+    description:
+      'App Android para que los choferes revisen su vehículo antes de salir, con fotos y trabajo sin conexión, conectada a un módulo propio de Odoo 19 mediante una API REST.',
+    longDescription:
+      'Sistema para registrar y controlar las inspecciones vehiculares previas a la operación diaria. El chofer recorre en la app una revisión guiada de siete pasos, adjunta fotos de las fallas y recibe un aviso cuando hay una incidencia crítica. Si no hay red, la revisión queda guardada en el teléfono y se envía sola al recuperar la conexión. En Odoo 19 Community, un módulo propio expone una API REST documentada con OpenAPI en la que los choferes entran como usuarios portal: no consumen licencias internas y solo acceden a los vehículos que tienen asignados.',
+    features: [
+      'Revisión guiada por pasos (llantas, combustible, luces y más) con fotos y observaciones.',
+      'Funciona sin conexión y envía las revisiones pendientes al recuperar la red.',
+      'API REST propia documentada con OpenAPI, con tokens de sesión y control de vehículo asignado.',
+      'Choferes como usuarios portal, sin licencias de usuario interno.',
+      'Pruebas automatizadas en el módulo de Odoo y en la app Android.'
+    ],
+    image: manifest['inspeccion-flota']?.[0] ?? '',
+    images: manifest['inspeccion-flota'] || [],
+    techs: ['Android', 'Kotlin', 'Jetpack Compose', 'Hilt', 'Room', 'Retrofit', 'WorkManager', 'Python', 'Odoo 19', 'REST API'],
+    category: ['android', 'erp', 'backend'],
+    status: 'En desarrollo',
+    featured: true,
+  },
+  {
+    id: 'control-explosivos',
+    title: 'Control de Explosivos para Minería',
+    description:
+      'App Android sin conexión que reemplaza el formulario en papel de despacho de explosivos, con base de datos cifrada, firma digital y sincronización con un módulo de Odoo 16.',
+    longDescription:
+      'Aplicación Android nativa para registrar la entrega de explosivos y accesorios en una operación minera, donde la red no siempre está disponible. El personal autorizado registra el despacho paso a paso (ubicación, tipo de voladura, materiales y detonadores), los responsables firman con certificado digital y trazo manuscrito, y el registro se guarda cifrado en el dispositivo hasta sincronizarse con el ERP. En Odoo 16, un módulo propio recibe los despachos, impide modificar los ya sincronizados y exige un motivo para anularlos.',
+    features: [
+      'Registro completo sin conexión, con base de datos local cifrada con SQLCipher.',
+      'Firma digital con certificados (PKI) protegidos con Android KeyStore, más trazo manuscrito.',
+      'Sincronización con un módulo propio de Odoo 16 sin duplicar registros.',
+      'Registros inmutables una vez sincronizados y anulación con motivo obligatorio.',
+      'Documento PDF del despacho para compartir o imprimir.'
+    ],
+    image: manifest['control-explosivos']?.[0] ?? '',
+    images: manifest['control-explosivos'] || [],
+    techs: ['Android', 'Kotlin', 'Jetpack Compose', 'Room', 'SQLCipher', 'Bouncy Castle', 'WorkManager', 'Hilt', 'Python', 'Odoo 16'],
+    category: ['android', 'erp'],
+    status: 'En desarrollo',
+    featured: true,
+  },
+  {
     id: 'factuapp-android',
     title: 'FactuApp (Movilidad Corporativa)',
     description:

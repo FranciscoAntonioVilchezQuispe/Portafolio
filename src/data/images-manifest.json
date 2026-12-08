@@ -1,4 +1,14 @@
 {
+  "apps-odoo-store": [
+    "/screenshots/apps-odoo-store/1.png",
+    "/screenshots/apps-odoo-store/2.png",
+    "/screenshots/apps-odoo-store/3.png",
+    "/screenshots/apps-odoo-store/4.png",
+    "/screenshots/apps-odoo-store/5.png",
+    "/screenshots/apps-odoo-store/6.png",
+    "/screenshots/apps-odoo-store/7.png",
+    "/screenshots/apps-odoo-store/8.png"
+  ],
   "asistente-productividad-aurix": [
     "/screenshots/asistente-productividad-aurix/1.png",
     "/screenshots/asistente-productividad-aurix/2.png",
@@ -10,6 +20,10 @@
     "/screenshots/carga-milagros-movil/1.png",
     "/screenshots/carga-milagros-movil/2.png",
     "/screenshots/carga-milagros-movil/3.png"
+  ],
+  "control-explosivos": [
+    "/screenshots/control-explosivos/1.png",
+    "/screenshots/control-explosivos/2.png"
   ],
   "distribucion-carnica-milagros": [
     "/screenshots/distribucion-carnica-milagros/1.png",
@@ -23,6 +37,11 @@
     "/screenshots/factuapp-android/1.png",
     "/screenshots/factuapp-android/2.png",
     "/screenshots/factuapp-android/3.png"
+  ],
+  "inspeccion-flota": [
+    "/screenshots/inspeccion-flota/1.png",
+    "/screenshots/inspeccion-flota/2.png",
+    "/screenshots/inspeccion-flota/3.png"
   ],
   "localizacion-odoo-erp": [
     "/screenshots/localizacion-odoo-erp/1.png",
