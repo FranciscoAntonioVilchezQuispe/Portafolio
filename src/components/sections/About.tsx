@@ -56,7 +56,7 @@ export function About() {
                 whileInView="visible"
                 viewport={{ once: true, margin: '-50px' }}
                 custom={i * 0.1}
-                className="glass-card rounded-xl p-6 text-center hover:shadow-[0_0_20px_rgba(99,102,241,0.15)]"
+                className="glass-card rounded-xl p-6 text-center"
               >
                 <stat.icon className="h-6 w-6 text-(--accent-secondary) mx-auto mb-2" />
                 <div className="text-3xl font-bold gradient-text whitespace-pre-line">

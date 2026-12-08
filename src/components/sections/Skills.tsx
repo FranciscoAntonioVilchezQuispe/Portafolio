@@ -4,11 +4,7 @@ import { motion } from 'framer-motion'
 import { skillCategories } from '@/data/skills'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { SkillBadge } from '@/components/ui/SkillBadge'
-
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.08 } }
-}
+import { staggerContainer } from '@/lib/animations'
 
 const itemVariants = {
   hidden: { opacity: 0, x: -20 },
@@ -31,7 +27,7 @@ export function Skills() {
         />
 
         <motion.div
-          variants={containerVariants}
+          variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-50px' }}
@@ -47,7 +43,7 @@ export function Skills() {
                 {category.name}
               </h3>
               <motion.div
-                variants={containerVariants}
+                variants={staggerContainer}
                 className="flex flex-wrap gap-2"
               >
                 {category.skills.map(skill => (
