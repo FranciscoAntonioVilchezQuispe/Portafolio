@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
-import { BRAND_NAME } from '@/lib/config'
+import { BRAND_NAME, LOCATION } from '@/lib/config'
 import { Providers } from '@/components/providers'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     default: `${BRAND_NAME} — Desarrollador de Software`,
     template: `%s | ${BRAND_NAME}`,
   },
-  description: 'Portafolio de proyectos: Android, Java Spring Boot, Python Odoo, React, FastAPI, .NET. Basado en Lima, Perú.',
+  description: `Portafolio de proyectos: Android, Java Spring Boot, Python Odoo, React, FastAPI, .NET. Basado en ${LOCATION}.`,
   keywords: ['developer', 'portfolio', 'android', 'python', 'react', 'fastapi', 'odoo', 'aws'],
   openGraph: {
     type: 'website',

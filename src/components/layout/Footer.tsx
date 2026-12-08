@@ -1,5 +1,5 @@
 import { SocialLinks } from '@/components/ui/SocialLinks'
-import { BRAND_NAME } from '@/lib/config'
+import { BRAND_NAME, LOCATION } from '@/lib/config'
 
 export function Footer() {
   return (
@@ -15,7 +15,7 @@ export function Footer() {
           <p className="text-(--text-muted) text-sm text-center">
             <span className="font-mono text-(--accent-primary) font-bold">{BRAND_NAME}</span>
             {' · '}
-            Hecho con Next.js desde Lima, Perú
+            Hecho con Next.js desde {LOCATION}
             {' · '}
             © {new Date().getFullYear()}
           </p>

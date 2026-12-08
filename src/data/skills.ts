@@ -23,7 +23,7 @@ export const skillCategories: SkillCategory[] = [
   {
     name: 'Backend',
     color: 'cyan',
-    skills: ['Python', 'FastAPI', 'Node.js', 'NestJS', 'Odoo 19', 'REST API', 'JSON-RPC'],
+    skills: ['Python', 'FastAPI', 'Java', 'Spring Boot', 'Node.js', 'NestJS', 'Odoo 19', 'REST API', 'JSON-RPC'],
   },
   {
     name: 'Frontend',

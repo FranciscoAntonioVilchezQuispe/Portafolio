@@ -46,7 +46,7 @@ export const projects: Project[] = [
       'Control de inventario multi-sucursal con asignación inteligente de stocks y alertas de reposición.',
       'Optimización de base de datos utilizando Entity Framework Core para escritura y consultas ultrarápidas con Dapper.'
     ],
-    image: '/screenshots/sistema-comercial/thumb.png',
+    image: manifest['sistema-comercial']?.[0] ?? '',
     images: manifest['sistema-comercial'] || [],
     techs: ['C#', '.NET 8.0', 'React', 'TypeScript', 'PostgreSQL', 'Docker', 'Zustand', 'TanStack Query', 'Tailwind CSS', 'EF Core', 'Dapper'],
     category: ['dotnet', 'backend', 'frontend'],
@@ -67,7 +67,7 @@ export const projects: Project[] = [
       'Integración bidireccional de WhatsApp en el módulo de chat interno (Discuss) de Odoo.',
       'Arquitectura modular estructurada con Odoo 19 y Python, garantizando un rendimiento óptimo y estabilidad.'
     ],
-    image: '/screenshots/localizacion-odoo-erp/thumb.png',
+    image: manifest['localizacion-odoo-erp']?.[0] ?? '',
     images: manifest['localizacion-odoo-erp'] || [],
     techs: ['Python', 'Odoo 19', 'PostgreSQL', 'XML', 'Docker', 'WhatsApp API', 'UltraMsg'],
     category: ['erp', 'backend'],
@@ -141,7 +141,7 @@ export const projects: Project[] = [
       'Diseño visual moderno adaptado al 100% a la guía de diseño Material 3 mediante Jetpack Compose.',
       'Inyección de dependencias modularizada con Dagger Hilt y asincronía optimizada con Kotlin Coroutines.'
     ],
-    image: '/screenshots/factuapp-android/thumb.png',
+    image: manifest['factuapp-android']?.[0] ?? '',
     images: manifest['factuapp-android'] || [],
     techs: ['Android', 'Kotlin', 'Material 3', 'Retrofit', 'Google ML Kit', 'JSON-RPC', 'Coroutines', 'Hilt'],
     category: ['android'],
@@ -162,7 +162,7 @@ export const projects: Project[] = [
       'Envío automatizado de resúmenes de reuniones y alertas directamente a WhatsApp vía Twilio.',
       'Arquitectura de tareas en segundo plano optimizada con Celery, Redis y consultas asíncronas con SQLAlchemy.'
     ],
-    image: '/screenshots/asistente-productividad-aurix/thumb.png',
+    image: manifest['asistente-productividad-aurix']?.[0] ?? '',
     images: manifest['asistente-productividad-aurix'] || [],
     techs: ['FastAPI', 'Python', 'React', 'Tailwind CSS', 'OpenAI API', 'Microsoft Graph', 'Google APIs', 'PostgreSQL', 'Celery', 'Redis', 'WebSockets'],
     category: ['backend', 'frontend', 'cloud'],
@@ -183,7 +183,7 @@ export const projects: Project[] = [
       'Infraestructura containerizada con Docker Compose que facilita despliegues homogéneos.',
       'Base de datos segura PostgreSQL estructurando historiales médicos de forma confidencial.'
     ],
-    image: '/screenshots/telemedicina/thumb.png',
+    image: manifest['telemedicina']?.[0] ?? '',
     images: manifest['telemedicina'] || [],
     techs: ['Python', 'FastAPI', 'React', 'Docker', 'PostgreSQL'],
     category: ['backend', 'frontend'],
@@ -204,7 +204,7 @@ export const projects: Project[] = [
       'Sistema de importación y conciliación de archivos Excel históricos con resolución asistida de discrepancias.',
       'Arquitectura resiliente con SQLite WAL, auditoría transaccional de cambios y respaldos automáticos en caliente.'
     ],
-    image: '/screenshots/distribucion-carnica-milagros/thumb.png',
+    image: manifest['distribucion-carnica-milagros']?.[0] ?? '',
     images: manifest['distribucion-carnica-milagros'] || [],
     techs: ['Python', 'Streamlit', 'SQLite', 'Pandas', 'FPDF2', 'OpenPyXL', 'Ruff', 'Pytest'],
     category: ['backend', 'frontend', 'erp'],
@@ -225,7 +225,7 @@ export const projects: Project[] = [
       'Generación y exportación de reportes de carga en formato PDF y bitmap para compartir en campo.',
       'Módulo de emparejamiento instantáneo con la estación base mediante escaneo y lectura de código QR.'
     ],
-    image: '/screenshots/carga-milagros-movil/thumb.png',
+    image: manifest['carga-milagros-movil']?.[0] ?? '',
     images: manifest['carga-milagros-movil'] || [],
     techs: ['Android', 'Kotlin', 'Jetpack Compose', 'Material 3', 'SQLite', 'Coroutines', 'HTTP Client', 'JUnit'],
     category: ['android'],

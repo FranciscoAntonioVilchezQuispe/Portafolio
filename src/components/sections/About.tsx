@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { Code2, Layers, Globe, Cpu, MapPin } from 'lucide-react'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { fadeInUp } from '@/lib/animations'
+import { LOCATION } from '@/lib/config'
 
 const stats = [
   { icon: Code2, value: '8+', label: 'Años de\nexperiencia' },
@@ -29,9 +30,10 @@ export function About() {
             className="space-y-4"
           >
             <p className="text-(--text-muted) text-lg leading-relaxed font-light">
-              Soy un **Desarrollador Full Stack y Arquitecto de Software** con más de 8 años de trayectoria 
+              Soy un <strong className="font-semibold text-(--text-primary)">Desarrollador Full Stack y Arquitecto de Software</strong> con más de 8 años de trayectoria 
               diseñando e implementando soluciones empresariales críticas para los sectores de transporte, 
-              tecnología y seguros. Especializado en el ecosistema **.NET (C#, ASP.NET, Blazor)** y **Node.js (NestJS)**.
+              tecnología y seguros. Especializado en el ecosistema <strong className="font-semibold text-(--text-primary)">.NET (C#, ASP.NET, Blazor)</strong> y{' '}
+              <strong className="font-semibold text-(--text-primary)">Node.js (NestJS)</strong>.
             </p>
             <p className="text-(--text-muted) text-lg leading-relaxed font-light">
               Me apasiona resolver problemas complejos de negocio a través del código limpio, liderando la integración 
@@ -40,7 +42,7 @@ export function About() {
             </p>
             <p className="text-(--text-muted) text-lg font-medium flex items-center gap-2">
               <MapPin size={18} className="text-(--accent-secondary) shadow-(color:--glow-cyan)/20" />
-              Basado en Trujillo, Perú
+              Basado en {LOCATION}
             </p>
           </motion.div>
 

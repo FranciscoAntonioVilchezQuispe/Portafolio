@@ -18,10 +18,9 @@ interface ProjectModalProps {
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
   const [currentImgIndex, setCurrentImgIndex] = useState(0)
   const [imgErrorMap, setImgErrorMap] = useState<Record<number, boolean>>({})
-  const [imagesList, setImagesList] = useState<string[]>(() => [
-    project.image,
-    ...(project.images || [])
-  ])
+  const [imagesList, setImagesList] = useState<string[]>(() =>
+    Array.from(new Set([project.image, ...(project.images ?? [])])).filter(Boolean)
+  )
 
   // Bloquear el scroll de la página de fondo al abrir el modal
   useEffect(() => {
@@ -86,7 +85,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 sizes="(max-width: 1024px) 100vw, 60vw"
                 onError={() => {
                   if (moduleView) return
-                  // Si falla la de portada (thumb.png), y tenemos imágenes de galería secundarias en la lista,
+                  // Si falla la portada y tenemos imágenes de galería secundarias en la lista,
                   // la removemos para que no se muestre rota y saltamos a la primera disponible.
                   if (currentSrc === project.image && imagesList.length > 1) {
                     setImagesList((prev) => prev.filter((img) => img !== project.image))

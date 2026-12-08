@@ -36,7 +36,10 @@ export function ProjectCard({ project, index, onClick }: ProjectCardProps) {
   const [currentImgIndex, setCurrentImgIndex] = useState(-1) // -1 es la imagen de portada
   const [hovered, setHovered] = useState(false)
 
-  const hasGallery = project.images && project.images.length > 0
+  // La portada ya se muestra en la posición -1: no repetirla al rotar
+  const gallery = (project.images ?? []).filter((src) => src !== project.image)
+  const galleryLength = gallery.length
+  const hasGallery = galleryLength > 0
   const showFallback = (imgError && !hasGallery) || (imgError && galleryError) || !project.image
 
   useEffect(() => {
@@ -45,18 +48,18 @@ export function ProjectCard({ project, index, onClick }: ProjectCardProps) {
     const interval = setInterval(() => {
       setCurrentImgIndex((prev) => {
         if (prev === -1) return 0
-        if (prev === project.images!.length - 1) return -1
+        if (prev === galleryLength - 1) return -1
         return prev + 1
       })
     }, 2200)
 
     return () => clearInterval(interval)
-  }, [hovered, hasGallery, project.images])
+  }, [hovered, hasGallery, galleryLength])
 
-  // Si la portada principal (thumb.png) falla, usamos la primera de la galería (images[0])
+  // Si la portada falla, usamos la siguiente de la galería
   const currentSrc = currentImgIndex === -1 
-    ? (imgError && hasGallery ? project.images![0] : project.image) 
-    : project.images![currentImgIndex]
+    ? (imgError && hasGallery ? gallery[0] : project.image) 
+    : gallery[currentImgIndex]
 
   // Alternar efectos de borde neón
   const neonClasses = [
@@ -115,7 +118,7 @@ export function ProjectCard({ project, index, onClick }: ProjectCardProps) {
             {hasGallery && hovered && (
               <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1 z-20 bg-(--overlay-bg)/40 px-2 py-1 rounded-full backdrop-blur-xs">
                 <span className={cn("w-1.5 h-1.5 rounded-full transition-colors duration-300", currentImgIndex === -1 ? "bg-(--glow-cyan-soft) scale-125" : "bg-(--overlay-fg)/40")} />
-                {project.images!.map((_, i) => (
+                {gallery.map((_, i) => (
                   <span key={i} className={cn("w-1.5 h-1.5 rounded-full transition-colors duration-300", currentImgIndex === i ? "bg-(--glow-cyan-soft) scale-125" : "bg-(--overlay-fg)/40")} />
                 ))}
               </div>
