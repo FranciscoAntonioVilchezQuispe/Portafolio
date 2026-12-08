@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef, useId } from 'react'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { X, ChevronLeft, ChevronRight, Check, ExternalLink, Code2, FileDown, ArrowLeft } from 'lucide-react'
@@ -22,6 +22,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
     Array.from(new Set([project.image, ...(project.images ?? [])])).filter(Boolean)
   )
 
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const titleId = useId()
+
   // Bloquear el scroll de la página de fondo al abrir el modal
   useEffect(() => {
     document.body.style.overflow = 'hidden'
@@ -29,6 +32,38 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
       document.body.style.overflow = ''
     }
   }, [])
+
+  // El foco va al contenedor, no a un botón: enfocar un botón por código dibuja su contorno aunque se abra con mouse
+  useEffect(() => {
+    const previousFocus = document.activeElement as HTMLElement | null
+    dialogRef.current?.focus()
+    return () => previousFocus?.focus()
+  }, [])
+
+  // Escape cierra; Tab no sale del modal
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onClose()
+        return
+      }
+      const dialog = dialogRef.current
+      if (event.key !== 'Tab' || !dialog) return
+      const focusable = dialog.querySelectorAll<HTMLElement>('button, a[href], summary')
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      const isOutside = document.activeElement === dialog || !dialog.contains(document.activeElement)
+      if (event.shiftKey && (isOutside || document.activeElement === first)) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && (isOutside || document.activeElement === last)) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [onClose])
 
   const handlePrev = () => {
     setModuleView(null)
@@ -53,11 +88,16 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
       {/* Tarjeta del modal */}
       <motion.div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        tabIndex={-1}
         initial={{ opacity: 0, scale: 0.95, y: 15 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 15 }}
         transition={{ duration: 0.3, ease: 'easeOut' }}
-        className="relative w-full max-w-5xl glass-card rounded-2xl overflow-hidden flex flex-col lg:grid lg:grid-cols-12 lg:grid-rows-1 shadow-2xl max-h-[90vh] lg:h-[85vh] z-10 border border-(--overlay-fg)/10"
+        className="relative w-full max-w-5xl glass-card rounded-2xl overflow-hidden flex flex-col lg:grid lg:grid-cols-12 lg:grid-rows-1 shadow-2xl max-h-[90vh] lg:h-[85vh] z-10 border border-(--overlay-fg)/10 focus:outline-none [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-(--accent-primary)"
       >
         {/* Botón de cerrar flotante */}
         <button
@@ -161,7 +201,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             <span className="text-xs px-2.5 py-1 bg-(--glow-cyan)/10 text-(--accent-secondary) border border-(--glow-cyan)/20 rounded-md font-semibold tracking-wider uppercase">
               {project.status}
             </span>
-            <h2 className="text-2xl md:text-3xl font-bold mt-3 text-(--text-primary) tracking-tight">
+            <h2 id={titleId} className="text-2xl md:text-3xl font-bold mt-3 text-(--text-primary) tracking-tight">
               {project.title}
             </h2>
           </div>

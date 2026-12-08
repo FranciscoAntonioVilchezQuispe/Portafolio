@@ -129,8 +129,14 @@ export function ProjectCard({ project, index, onClick }: ProjectCardProps) {
 
       {/* Content */}
       <div className="p-6 flex-1 flex flex-col">
-        <h3 className="text-xl font-semibold mb-2 text-(--text-primary) line-clamp-1">
-          {project.title}
+        <h3 className="text-xl font-semibold mb-2 text-(--text-primary)">
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            className="w-full text-left rounded-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent-primary)"
+          >
+            <span className="line-clamp-1">{project.title}</span>
+          </button>
         </h3>
         <p className="text-(--text-muted) text-sm mb-4 flex-1 line-clamp-3 leading-relaxed">
           {project.description}

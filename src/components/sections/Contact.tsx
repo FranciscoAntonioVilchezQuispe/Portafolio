@@ -100,11 +100,12 @@ export function Contact() {
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
               
               <div>
-                <label className="block text-sm font-medium text-(--text-muted) mb-1.5">
+                <label htmlFor="contact-name" className="block text-sm font-medium text-(--text-muted) mb-1.5">
                   Nombre *
                 </label>
                 <input
                   {...register('name', { required: 'El nombre es requerido' })}
+                  id="contact-name"
                   placeholder="Tu nombre"
                   className={cn(inputClasses, errors.name && 'border-(--danger)/50 focus:border-(--danger)/50 focus:ring-(color:--danger)/20')}
                 />
@@ -112,7 +113,7 @@ export function Contact() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-(--text-muted) mb-1.5">
+                <label htmlFor="contact-email" className="block text-sm font-medium text-(--text-muted) mb-1.5">
                   Email *
                 </label>
                 <input
@@ -120,6 +121,7 @@ export function Contact() {
                     required: 'El email es requerido',
                     pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: 'Email inválido' }
                   })}
+                  id="contact-email"
                   type="email"
                   placeholder="tu@email.com"
                   className={cn(inputClasses, errors.email && 'border-(--danger)/50 focus:border-(--danger)/50 focus:ring-(color:--danger)/20')}
@@ -128,18 +130,19 @@ export function Contact() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-(--text-muted) mb-1.5">
+                <label htmlFor="contact-subject" className="block text-sm font-medium text-(--text-muted) mb-1.5">
                   Asunto
                 </label>
                 <input
                   {...register('subject')}
+                  id="contact-subject"
                   placeholder="¿En qué puedo ayudarte?"
                   className={inputClasses}
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-(--text-muted) mb-1.5">
+                <label htmlFor="contact-message" className="block text-sm font-medium text-(--text-muted) mb-1.5">
                   Mensaje *
                 </label>
                 <textarea
@@ -147,6 +150,7 @@ export function Contact() {
                     required: 'El mensaje es requerido', 
                     minLength: { value: 10, message: 'Mínimo 10 caracteres' } 
                   })}
+                  id="contact-message"
                   rows={5}
                   placeholder="Cuéntame sobre tu proyecto..."
                   className={cn(inputClasses, 'resize-none', errors.message && 'border-(--danger)/50 focus:border-(--danger)/50 focus:ring-(color:--danger)/20')}
