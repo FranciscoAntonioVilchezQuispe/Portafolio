@@ -33,6 +33,27 @@ const manifest = imagesManifest as Record<string, string[]>
 
 export const projects: Project[] = [
   {
+    id: 'facturador-electronico-sunat',
+    title: 'Facturador Electrónico Web SUNAT',
+    description:
+      'Facturador web que emite facturas, boletas y notas en XML UBL 2.1 firmado, las envía a SUNAT y entrega PDF con QR, correo y registro de ventas. Probado en el entorno Beta de SUNAT.',
+    longDescription:
+      'Sistema web para emitir comprobantes electrónicos según la normativa peruana, construido con .NET 8 por capas, React y PostgreSQL. Cada comprobante recibe su correlativo dentro de una transacción, se genera en XML UBL 2.1, se firma con el certificado digital y se envía a SUNAT en segundo plano, con reintentos cuando el servicio no responde. Incluye notas de crédito y débito, comunicación de baja, resumen diario de boletas, registro de ventas y de compras, y control de acceso por roles. El envío se verificó en el entorno Beta de SUNAT con datos ficticios.',
+    features: [
+      'Facturas, boletas, notas de crédito y débito, comunicación de baja y resumen diario.',
+      'XML UBL 2.1 firmado con certificado digital, envío a SUNAT con reintentos y lectura del CDR.',
+      'Operaciones gratuitas, exportación, ICBPER y detracción, en soles y dólares, al contado o al crédito.',
+      'PDF en A4 y ticket de 80 mm con código QR, y envío por correo al cliente.',
+      'Registro de ventas exportable a Excel y CSV, registro de compras e importaciones y acceso por roles.'
+    ],
+    image: manifest['facturador-electronico-sunat']?.[0] ?? '',
+    images: manifest['facturador-electronico-sunat'] || [],
+    techs: ['C#', '.NET 8.0', 'React', 'TypeScript', 'PostgreSQL', 'EF Core', 'Hangfire', 'UBL 2.1', 'QuestPDF', 'Tailwind CSS', 'Docker', 'Playwright'],
+    category: ['dotnet', 'backend', 'frontend'],
+    status: 'Completado',
+    featured: true,
+  },
+  {
     id: 'sistema-comercial',
     title: 'Sistema Comercial ERP & POS',
     description:
