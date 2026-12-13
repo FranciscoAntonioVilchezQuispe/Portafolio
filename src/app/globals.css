@@ -44,12 +44,12 @@
   --bg-surface: #ffffff;
   --bg-card: #f1f5f9;
   --bg-card-hover: #e2e8f0;
-  --accent-primary: #6366f1;
-  --accent-primary-hover: #4f46e5;
-  --accent-secondary: #06b6d4;
+  --accent-primary: #4f46e5;
+  --accent-primary-hover: #4338ca;
+  --accent-secondary: #0891b2;
   --accent-glow: rgba(99, 102, 241, 0.15);
   --text-primary: #0f172a;
-  --text-muted: #64748b;
+  --text-muted: #475569;
   --border: rgba(0, 0, 0, 0.08);
 }
 
@@ -71,6 +71,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {

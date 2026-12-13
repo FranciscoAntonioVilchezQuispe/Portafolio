@@ -12,6 +12,7 @@ import type { Project } from '@/data/projects'
 interface ProjectCardProps {
   project: Project
   index: number
+  featured?: boolean
   onClick?: () => void
 }
 
@@ -30,7 +31,7 @@ const statusColorMap = {
   'Mantenimiento': 'text-(--caution)',
 } as const
 
-export function ProjectCard({ project, index, onClick }: ProjectCardProps) {
+export function ProjectCard({ project, index, featured = false, onClick }: ProjectCardProps) {
   const [imgError, setImgError] = useState(false) // Si falló la portada principal
   const [galleryError, setGalleryError] = useState(false) // Si falló también la de fallback
   const [currentImgIndex, setCurrentImgIndex] = useState(-1) // -1 es la imagen de portada
@@ -61,6 +62,10 @@ export function ProjectCard({ project, index, onClick }: ProjectCardProps) {
     ? (imgError && hasGallery ? gallery[0] : project.image) 
     : gallery[currentImgIndex]
 
+  const maxVisibleTechs = featured ? 6 : 4
+  const visibleTechs = project.techs.slice(0, maxVisibleTechs)
+  const extraTechsCount = Math.max(0, project.techs.length - maxVisibleTechs)
+
   // Alternar efectos de borde neón
   const neonClasses = [
     'neon-border-cyan',
@@ -85,12 +90,16 @@ export function ProjectCard({ project, index, onClick }: ProjectCardProps) {
       onClick={onClick}
       transition={{ type: 'spring', stiffness: 300, damping: 20 }}
       className={cn(
-        "glass-card rounded-xl overflow-hidden flex flex-col shadow-lg cursor-pointer",
+        "glass-card rounded-xl overflow-hidden flex flex-col shadow-lg cursor-pointer w-full",
+        featured && "md:flex-row",
         neonClass
       )}
     >
       {/* Image container */}
-      <div className="relative h-48 w-full overflow-hidden bg-(--bg-surface)">
+      <div className={cn(
+        "relative overflow-hidden bg-(--bg-surface) shrink-0",
+        featured ? "h-56 md:h-auto md:w-1/2" : "h-48 w-full"
+      )}>
         {showFallback ? (
           <div className="h-full w-full bg-gradient-to-br from-(--glow-indigo)/20 to-(--glow-cyan)/20 flex items-center justify-center">
             <Code2 className="h-12 w-12 text-(--glow-indigo-soft)/50" />
@@ -102,7 +111,7 @@ export function ProjectCard({ project, index, onClick }: ProjectCardProps) {
               alt={project.title}
               fill
               className="object-cover transition-all duration-500 hover:scale-105"
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              sizes={featured ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"}
               onError={() => {
                 if (currentImgIndex === -1) {
                   if (!imgError) {
@@ -114,6 +123,13 @@ export function ProjectCard({ project, index, onClick }: ProjectCardProps) {
               }}
               unoptimized
             />
+            {/* Gradiente inferior sutil para unificar capturas claras y oscuras */}
+            <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-(--bg-primary)/60 via-transparent to-transparent" />
+            {featured && (
+              <span className="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-md text-xs font-semibold bg-(--accent-primary) text-(--overlay-fg) shadow-md">
+                Destacado
+              </span>
+            )}
             {/* Indicadores de galería */}
             {hasGallery && hovered && (
               <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1 z-20 bg-(--overlay-bg)/40 px-2 py-1 rounded-full backdrop-blur-xs">
@@ -129,24 +145,29 @@ export function ProjectCard({ project, index, onClick }: ProjectCardProps) {
 
       {/* Content */}
       <div className="p-6 flex-1 flex flex-col">
-        <h3 className="text-xl font-semibold mb-2 text-(--text-primary)">
+        <h3 className={cn("font-semibold mb-2 text-(--text-primary)", featured ? "text-xl sm:text-2xl" : "text-xl")}>
           <button
             type="button"
             aria-haspopup="dialog"
             className="w-full text-left rounded-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent-primary)"
           >
-            <span className="line-clamp-1">{project.title}</span>
+            <span className="line-clamp-2 leading-snug">{project.title}</span>
           </button>
         </h3>
-        <p className="text-(--text-muted) text-sm mb-4 flex-1 line-clamp-3 leading-relaxed">
+        <p className={cn("text-(--text-muted) text-sm mb-4 flex-1 leading-relaxed", featured ? "line-clamp-4" : "line-clamp-3")}>
           {project.description}
         </p>
 
         {/* Tech tags */}
-        <div className="flex flex-wrap gap-2 mb-4">
-          {project.techs.map((tech) => (
+        <div className="flex flex-wrap gap-1.5 mb-4">
+          {visibleTechs.map((tech) => (
             <SkillBadge key={tech} tech={tech} color="indigo" className="text-xs px-2 py-0.5" />
           ))}
+          {extraTechsCount > 0 && (
+            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border border-(--border) text-(--text-muted) bg-(--bg-surface)/60">
+              +{extraTechsCount}
+            </span>
+          )}
         </div>
 
         {/* Links & Status */}

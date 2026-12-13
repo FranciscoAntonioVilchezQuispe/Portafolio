@@ -18,6 +18,14 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
+  const brandWords = BRAND_NAME.trim().split(/\s+/)
+  const shortBrand =
+    brandWords.length >= 4
+      ? `${brandWords[0]} ${brandWords[2][0]}.`
+      : brandWords.length > 2
+        ? `${brandWords[0]} ${brandWords[1][0]}.`
+        : BRAND_NAME
+
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 10)
@@ -35,10 +43,15 @@ export function Navbar() {
           : 'bg-transparent'
       )}
     >
-      <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         {/* Logo */}
-        <a href="#" className="font-mono text-xl font-bold flex items-center gap-0 tracking-tight">
-          <span className="text-(--accent-primary)">{BRAND_NAME}</span>
+        <a
+          href="#"
+          aria-label={BRAND_NAME}
+          title={BRAND_NAME}
+          className="font-mono text-lg sm:text-xl font-bold inline-flex items-baseline tracking-tight whitespace-nowrap shrink-0"
+        >
+          <span className="text-(--accent-primary)">{shortBrand}</span>
           <span className="text-(--accent-secondary)">.</span>
         </a>
 

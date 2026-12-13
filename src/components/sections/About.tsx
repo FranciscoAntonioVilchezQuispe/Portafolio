@@ -10,7 +10,7 @@ const stats = [
   { icon: Code2, value: '8+', label: 'Años de\nexperiencia' },
   { icon: Layers, value: '15+', label: 'Proyectos\nentregados' },
   { icon: Globe, value: '+5K', label: 'Documentos SUNAT/mes' },
-  { icon: Cpu, value: 'Clean Code', label: 'Clean Arch + SOLID' },
+  { icon: Cpu, value: '100%', label: 'Clean Arch + SOLID' },
 ]
 
 export function About() {
